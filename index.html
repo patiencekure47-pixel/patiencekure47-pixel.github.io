@@ -1,0 +1,785 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Patience Kure portfolio</title>
+<meta name="claude:search" content="Personal portfolio website for Patience Kure, a virtual assistant and customer success practitioner. Home page with a short bio, three clickable case studies (customer experience review for a microfinance bank, a 60-day adoption plan for an insurer, and a proactive customer success strategy for an accounting platform), work experience, skills, certifications and contact details. Each case study opens its own page with findings, charts and a slide gallery.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap">
+<style>
+/* Layout concept: one long home page (hero, three large case-study cards, experience, skills, contact);
+   each card opens a full case-study page on a hash route, with its own charts, tables and slide gallery. */
+:root {
+  --bg: #f3f6f4;
+  --surface: #ffffff;
+  --surface2: #e6eeea;
+  --ink: #12201e;
+  --muted: #53655f;
+  --line: #cfdad5;
+  --brand: #0d5c50;
+  --brand-ink: #ffffff;
+  --accent: #e0a21b;
+  --accent-ink: #2a1d00;
+  --ok: #1f7a4d;
+  --warn: #b8620a;
+  --bad: #c0362c;
+  --focus: #0b6bcb;
+  --scrim: rgba(6, 12, 11, 0.9);
+  --on-scrim: #ffffff;
+  --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1514; --surface: #151f1d; --surface2: #1d2a28; --ink: #e7efec; --muted: #9db1aa;
+    --line: #2b3b38; --brand: #5cc4ae; --brand-ink: #06201b; --accent: #f0b53a; --accent-ink: #2a1d00;
+    --ok: #4cc38a; --warn: #f2a04a; --bad: #ff7a6e; --focus: #7db8ff; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1514; --surface: #151f1d; --surface2: #1d2a28; --ink: #e7efec; --muted: #9db1aa;
+  --line: #2b3b38; --brand: #5cc4ae; --brand-ink: #06201b; --accent: #f0b53a; --accent-ink: #2a1d00;
+  --ok: #4cc38a; --warn: #f2a04a; --bad: #ff7a6e; --focus: #7db8ff; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.12; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: var(--brand); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+button { font: inherit; color: inherit; }
+.wrap { max-width: 1120px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--brand); }
+.muted { color: var(--muted); }
+.btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.15rem; border-radius: 999px; font-weight: 700; text-decoration: none; border: 2px solid var(--brand); cursor: pointer; font-size: 1rem; }
+.btn.primary { background: var(--brand); color: var(--brand-ink); }
+.btn.ghost { background: transparent; color: var(--brand); }
+.btn:hover { transform: translateY(-1px); }
+
+/* header */
+.site-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; flex-wrap: wrap; padding-block: 0.4rem; }
+.brand { font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; }
+.brand .dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--accent); display: inline-block; }
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.25rem; flex-wrap: wrap; }
+nav a { display: inline-block; padding: 0.4rem 0.75rem; border-radius: 999px; color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+nav a:hover { background: var(--surface2); }
+
+/* hero */
+.hero { padding-block: clamp(2.5rem, 7vw, 5rem) clamp(2rem, 5vw, 3.5rem); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: end; }
+.hero h1 { font-size: clamp(3rem, 9vw, 6.2rem); font-weight: 800; line-height: 0.95; margin-block: 0.9rem 1.2rem; letter-spacing: -0.03em; }
+.hero h1 span { background: linear-gradient(transparent 62%, var(--accent) 62%, var(--accent) 90%, transparent 90%); padding-inline: 0.04em; }
+.hero .tagline { font-family: var(--font-display); font-size: clamp(1.25rem, 2.6vw, 1.65rem); font-weight: 500; max-width: 30ch; margin-bottom: 1rem; }
+.hero .bio { max-width: 58ch; color: var(--muted); margin-bottom: 1.6rem; }
+.hero .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.glance { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem 1.4rem; }
+.portrait { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 30%; border-radius: 8px; margin-bottom: 1rem; background: var(--surface2); }
+.squaay-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.squaay-grid figure { margin: 0; display: grid; gap: 0.6rem; align-content: start; }
+.squaay-grid button { padding: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface2); cursor: zoom-in; display: block; }
+.squaay-grid img { display: block; width: 100%; height: auto; }
+.squaay-grid figcaption { font-size: 0.95rem; color: var(--muted); max-width: 60ch; }
+.squaay-grid figcaption b { color: var(--ink); }
+.squaay-points { margin: 1.5rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.3rem; max-width: 66ch; }
+@media (max-width: 700px) { .squaay-grid { grid-template-columns: minmax(0, 1fr); } }
+.glance h2 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.13em; color: var(--brand); font-family: var(--font-body); font-weight: 700; margin-bottom: 0.8rem; }
+.glance dl { margin: 0; display: grid; gap: 0.85rem; }
+.glance dt { font-size: 0.8rem; color: var(--muted); }
+.glance dd { margin: 0; font-weight: 500; }
+
+/* sections */
+section { padding-block: clamp(2.5rem, 6vw, 4.5rem); scroll-margin-top: 4rem; }
+.section-head { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 2rem; max-width: 60ch; }
+.section-head h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; }
+.band { background: var(--surface); border-block: 1px solid var(--line); }
+
+/* case cards */
+.cases { display: grid; gap: 1.5rem; }
+.case-card { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; text-decoration: none; color: var(--ink); transition: box-shadow .2s, transform .2s; }
+.case-card:hover { box-shadow: 0 14px 34px rgba(10, 40, 34, 0.16); transform: translateY(-2px); }
+.case-card:nth-child(even) .thumb { order: 2; }
+.case-card .thumb { background: var(--surface2); min-height: 100%; }
+.case-card .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; aspect-ratio: 16 / 9; }
+.case-card .body { padding: clamp(1.25rem, 3vw, 2.25rem); display: flex; flex-direction: column; gap: 0.85rem; justify-content: center; min-width: 0; }
+.case-card h3 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 800; }
+.case-card .client { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
+.case-card .stat { font-weight: 700; border-left: 4px solid var(--accent); padding-left: 0.8rem; }
+.case-card .open { font-weight: 700; color: var(--brand); display: inline-flex; gap: 0.4rem; align-items: center; margin-top: 0.25rem; }
+.case-card:hover .open span { transform: translateX(4px); }
+.case-card .open span { transition: transform .2s; display: inline-block; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+.tags li { font-size: 0.78rem; font-weight: 500; padding: 0.2rem 0.65rem; border-radius: 999px; background: var(--surface2); color: var(--ink); }
+
+/* experience */
+.xp { display: grid; gap: 0.75rem; }
+.xp details { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.xp summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 1rem; padding: 1rem 1.25rem; align-items: baseline; }
+.xp summary::-webkit-details-marker { display: none; }
+.xp summary .role { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; }
+.xp summary .org { grid-column: 1; color: var(--muted); font-size: 0.95rem; }
+.xp summary .when { grid-column: 2; grid-row: 1; font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
+.xp summary .chev { grid-column: 2; grid-row: 2; justify-self: end; color: var(--brand); transition: transform .2s; }
+.xp details[open] summary .chev { transform: rotate(180deg); }
+.xp ul { margin: 0; padding: 0 1.25rem 1.2rem 2.4rem; display: grid; gap: 0.45rem; }
+
+/* skills */
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.skill-group { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; min-width: 0; }
+.skill-group h3 { font-size: 1.1rem; margin-bottom: 0.75rem; }
+.skill-group ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.3rem; }
+.certs { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.cert { border-top: 3px solid var(--accent); padding-top: 0.6rem; }
+.cert .when { font-size: 0.82rem; color: var(--muted); }
+.cert strong { display: block; font-family: var(--font-display); font-size: 1.05rem; line-height: 1.25; }
+
+/* contact */
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.contact-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
+.contact-item .label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); font-weight: 700; }
+.contact-item .value { font-weight: 500; overflow-wrap: anywhere; user-select: all; }
+.contact-item .row { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; margin-top: 0.2rem; }
+.big-link { color: var(--brand); font-weight: 700; text-decoration: underline; user-select: text; }
+.mini { font-size: 0.85rem; padding: 0.3rem 0.8rem; border-radius: 999px; border: 1.5px solid var(--brand); background: transparent; color: var(--brand); font-weight: 700; cursor: pointer; text-decoration: none; }
+.mini:hover { background: var(--brand); color: var(--brand-ink); }
+footer { padding-block: 2rem 3rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); }
+
+/* case study page */
+#project .crumbs { padding-block: 1.25rem 0; }
+#project .back { display: inline-flex; gap: 0.4rem; font-weight: 700; text-decoration: none; }
+.cs-hero { padding-block: 1.5rem 2rem; display: grid; gap: 1rem; }
+.cs-hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 800; max-width: 20ch; }
+.cs-hero .lede { font-size: 1.25rem; max-width: 62ch; color: var(--muted); }
+.meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin: 0; font-size: 0.92rem; }
+.meta div { display: flex; flex-direction: column; }
+.meta dt { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; }
+.meta dd { margin: 0; font-weight: 500; }
+.cover-btn { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface2); cursor: zoom-in; }
+.cover-btn img { display: block; width: 100%; height: auto; }
+.block { padding-block: 2.25rem; border-top: 1px solid var(--line); display: grid; gap: 1.1rem; }
+.block > h2 { font-size: clamp(1.5rem, 3.2vw, 2.1rem); font-weight: 800; }
+.block .intro { max-width: 66ch; color: var(--muted); }
+.block p.text { max-width: 66ch; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-block: 0.5rem; }
+.stat-tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.2rem; min-width: 0; }
+.stat-tile b { display: block; font-family: var(--font-display); font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1; font-weight: 800; color: var(--brand); margin-bottom: 0.45rem; font-variant-numeric: tabular-nums; }
+.stat-tile span { font-size: 0.95rem; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.mini-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.25rem; display: grid; gap: 0.4rem; align-content: start; min-width: 0; }
+.mini-card h3 { font-size: 1.1rem; }
+.mini-card .badge { justify-self: start; font-size: 0.75rem; font-weight: 700; padding: 0.15rem 0.6rem; border-radius: 999px; background: var(--surface2); }
+.mini-card .badge.good { background: color-mix(in srgb, var(--ok) 20%, var(--surface)); color: var(--ink); }
+.mini-card .badge.low { background: color-mix(in srgb, var(--bad) 18%, var(--surface)); color: var(--ink); }
+.mini-card .badge.mid { background: color-mix(in srgb, var(--warn) 20%, var(--surface)); color: var(--ink); }
+.mini-card ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.25rem; font-size: 0.97rem; }
+.mini-card p { font-size: 0.97rem; color: var(--muted); }
+blockquote { margin: 0; padding: 1.25rem 1.5rem; background: var(--surface); border-left: 5px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; font-family: var(--font-display); font-size: clamp(1.15rem, 2.4vw, 1.45rem); line-height: 1.35; max-width: 62ch; }
+blockquote cite { display: block; margin-top: 0.6rem; font-family: var(--font-body); font-style: normal; font-size: 0.9rem; color: var(--muted); }
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.97rem; }
+th, td { text-align: left; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); background: var(--surface2); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.scorebar { display: inline-flex; align-items: center; gap: 0.5rem; justify-content: flex-end; width: 100%; }
+.scorebar i { display: block; height: 0.5rem; border-radius: 3px; background: var(--brand); min-width: 2px; }
+.scorebar b { min-width: 2.2rem; }
+.note { font-size: 0.92rem; color: var(--muted); max-width: 66ch; }
+.callout { background: var(--brand); color: var(--brand-ink); padding: 1rem 1.25rem; border-radius: var(--radius); font-weight: 700; max-width: 66ch; }
+
+/* funnel */
+.funnel { display: grid; gap: 0.6rem; }
+.funnel .f-row { display: grid; grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr) 3.5rem; gap: 0.75rem; align-items: center; }
+.funnel .f-label { font-weight: 500; font-size: 0.95rem; }
+.funnel .f-track { background: var(--surface2); border-radius: 6px; height: 1.7rem; overflow: hidden; }
+.funnel .f-bar { height: 100%; background: var(--brand); border-radius: 6px; min-width: 4px; }
+.funnel .f-row.hot .f-bar { background: var(--accent); }
+.funnel .f-val { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+
+/* journey strip */
+.journey { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.75rem; position: relative; }
+.journey .j-step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.9rem; display: grid; gap: 0.35rem; align-content: start; font-size: 0.93rem; }
+.journey .j-step h3 { font-size: 1rem; }
+.journey .mood { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+.journey .mood i { width: 0.8rem; height: 0.8rem; border-radius: 50%; display: inline-block; background: var(--c); }
+
+/* rows (plans, roadmaps) */
+.rows { display: grid; gap: 0.75rem; }
+.row { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 0.5rem 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.25rem; }
+.row .k { font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; color: var(--brand); line-height: 1.2; }
+.row .k small { display: block; font-family: var(--font-body); font-weight: 500; color: var(--muted); font-size: 0.8rem; margin-top: 0.15rem; }
+.row h3 { font-size: 1.1rem; margin-bottom: 0.3rem; }
+.row ul { margin: 0.3rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.2rem; font-size: 0.97rem; }
+.row p { color: var(--muted); font-size: 0.97rem; }
+
+/* flow */
+.flow-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.75rem; }
+.flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: step; }
+.flow li { position: relative; padding: 0.7rem 0 0.7rem 3rem; counter-increment: step; }
+.flow li::before { content: counter(step); position: absolute; left: 0; top: 0.65rem; width: 2rem; height: 2rem; border-radius: 50%; background: var(--brand); color: var(--brand-ink); display: grid; place-items: center; font-weight: 700; font-size: 0.95rem; }
+.flow li::after { content: ""; position: absolute; left: 0.95rem; top: 2.7rem; bottom: -0.65rem; width: 2px; background: var(--line); }
+.flow li:last-child::after { display: none; }
+.flow li b { display: block; }
+.flow li span { color: var(--muted); font-size: 0.95rem; }
+
+/* health bar */
+.health-bar { display: flex; height: 2.4rem; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+.health-bar div { display: grid; place-items: center; font-weight: 700; font-size: 0.85rem; color: #fff; min-width: 0; }
+.health-bar .h1 { background: var(--ok); }
+.health-bar .h2 { background: var(--warn); }
+.health-bar .h3 { background: var(--bad); }
+.legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font-size: 0.92rem; }
+.legend span::before { content: ""; display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 3px; margin-right: 0.4rem; background: var(--c); }
+
+/* two-column compare */
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.duo .side { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; }
+.duo .side h3 { font-size: 1.25rem; }
+.duo .side .sub { color: var(--brand); font-weight: 700; font-size: 0.92rem; margin-bottom: 0.7rem; }
+.duo ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.3rem; }
+.duo .side.alt { border-top: 4px solid var(--accent); }
+.duo .side.main { border-top: 4px solid var(--brand); }
+
+/* gallery */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; }
+.gallery figure { margin: 0; display: grid; gap: 0.5rem; }
+.gallery button { padding: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface2); cursor: zoom-in; display: block; }
+.gallery img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .25s; }
+.gallery button:hover img { transform: scale(1.03); }
+.gallery figcaption { font-size: 0.88rem; color: var(--muted); }
+.next-case { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-block: 2rem 3rem; border-top: 1px solid var(--line); }
+.next-case a { text-decoration: none; display: grid; gap: 0.2rem; font-weight: 700; padding: 0.9rem 1.2rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); min-width: min(100%, 15rem); }
+.next-case small { color: var(--muted); font-weight: 500; }
+.next-case a:last-child { text-align: right; }
+
+/* lightbox */
+.lb { position: fixed; inset: 0; z-index: 100; background: var(--scrim); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding: max(12px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); gap: 0.75rem; color: var(--on-scrim); }
+.lb[hidden], [hidden] { display: none !important; }
+.lb .lb-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: 0.92rem; }
+.lb .lb-stage { display: grid; place-items: center; min-height: 0; }
+.lb img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; }
+.lb .lb-nav { display: flex; justify-content: center; gap: 0.75rem; }
+.lb button { background: rgba(255, 255, 255, 0.14); color: var(--on-scrim); border: 1px solid rgba(255, 255, 255, 0.35); padding: 0.5rem 1.1rem; border-radius: 999px; cursor: pointer; font-weight: 700; }
+.lb button:hover { background: rgba(255, 255, 255, 0.28); }
+
+@media (max-width: 860px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .case-card { grid-template-columns: minmax(0, 1fr); }
+  .case-card:nth-child(even) .thumb { order: 0; }
+  .journey { grid-template-columns: minmax(0, 1fr); }
+  .duo { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .funnel .f-row { grid-template-columns: minmax(0, 1fr) 3rem; }
+  .funnel .f-label { grid-column: 1 / -1; }
+  .xp summary { grid-template-columns: minmax(0, 1fr); }
+  .xp summary .when, .xp summary .chev { grid-column: 1; grid-row: auto; justify-self: start; }
+  .xp summary .chev { display: none; }
+  .next-case a:last-child { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span>Patience Kure</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#work">Case studies</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+  <div class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Virtual assistance · Customer success</p>
+        <h1><span>Patience</span> Kure</h1>
+        <p class="tagline">I keep records, clients and customer stories organised, and turn them into clear next steps.</p>
+        <p class="bio">Administrative and virtual client support professional with an accounting background. I work across scheduling, correspondence, vendor onboarding, account records and customer experience, and I am comfortable on remote teams and digital platforms.</p>
+        <div class="actions">
+          <a class="btn primary" href="#work">See my case studies</a>
+          <a class="btn ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <aside class="glance" aria-label="At a glance">
+        <img class="portrait" src="img/patience.jpg" alt="Portrait of Patience Kure smiling, wearing a navy lace top with glasses resting on her head">
+        <h2>At a glance</h2>
+        <dl>
+          <div><dt>Based in</dt><dd>Kaduna, Nigeria · works remotely</dd></div>
+          <div><dt>Now</dt><dd>Volunteer virtual assistant, FYAR (Florida Youth At Risk)</dd></div>
+          <div><dt>Since 2020</dt><dd>Administrative Support and Account Officer, Patraim Luxe Ltd</dd></div>
+          <div><dt>Latest training</dt><dd>AFRIMENT Virtual Assistant internship, completed December 2026</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+
+  <section id="work" class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Case studies</p>
+        <h2>Three pieces of customer work, open for inspection</h2>
+        <p class="muted">Each one opens a full write-up with the numbers, the reasoning and the slides.</p>
+      </div>
+      <div class="cases" id="case-list"></div>
+    </div>
+  </section>
+
+  <section id="squaay">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Work carried out at Squaay</p>
+        <h2>Onboarding restaurants and vendors, one profile at a time</h2>
+        <p class="muted">During my AFRIMENT virtual assistant internship with Squaay (Nov – Dec 2026) I supported restaurant and vendor onboarding. Select a screenshot to enlarge it.</p>
+      </div>
+      <div class="squaay-grid">
+        <figure>
+          <button type="button" data-sq="0" aria-label="Enlarge: Squaay admin vendors page"><img src="img/squaay-admin.jpg" alt="Squaay admin dashboard open on the Vendors page, listing restaurants such as My Noodles Cafe, Amoke Oge, Esonia and Yin Yang Express" loading="lazy"></button>
+          <figcaption><b>Vendor profiles in the Squaay admin.</b> Creating and checking restaurant profiles on the Vendors page.</figcaption>
+        </figure>
+        <figure>
+          <button type="button" data-sq="1" aria-label="Enlarge: Restaurant onboarding tracker"><img src="img/squaay-sheet.jpg" alt="Google Sheet titled Squaay Restaurant Onboarding, with restaurants listed by zone, a Squaay feedback column and Profile check and Profile issues found or fixed columns" loading="lazy"></button>
+          <figcaption><b>Onboarding tracker.</b> Restaurants listed by zone, with feedback, a profile check and a note of issues found or fixed, used to track profile status.</figcaption>
+        </figure>
+      </div>
+      <ul class="squaay-points">
+        <li>Researched restaurant details, contact information and menu items.</li>
+        <li>Verified information and updated onboarding records.</li>
+        <li>Tracked profile status and monitored pending orders, following up on delivery updates.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="experience" class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Experience</p>
+        <h2>From audit desk to remote client support</h2>
+        <p class="muted">Select a role to see what I did there.</p>
+      </div>
+      <div class="xp" id="xp"></div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Skills and training</p>
+        <h2>What I bring to a team</h2>
+      </div>
+      <div class="skills" id="skill-list"></div>
+      <div class="certs" id="cert-list"></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Contact</p>
+        <h2>Let’s talk about your next hire</h2>
+        <p class="muted">Email is the quickest way to reach me.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <span class="label">Email</span>
+          <a class="value big-link" id="c-email" href="https://mail.google.com/mail/?view=cm&fs=1&to=patiencekure47@gmail.com&su=Hello%20Patience" target="_blank" rel="noopener">patiencekure47@gmail.com</a>
+          <div class="row"><a class="mini" href="https://mail.google.com/mail/?view=cm&fs=1&to=patiencekure47@gmail.com&su=Hello%20Patience" target="_blank" rel="noopener">Write in Gmail</a><a class="mini" href="mailto:patiencekure47@gmail.com">Other mail app</a><button class="mini" type="button" data-copy="#c-email">Copy</button><span class="muted copy-msg" role="status"></span></div>
+        </div>
+        <div class="contact-item">
+          <span class="label">Phone</span>
+          <a class="value big-link" id="c-phone" href="tel:+2347039545627">0703 954 5627</a>
+          <div class="row"><a class="mini" href="tel:+2347039545627">Call</a><a class="mini" href="https://wa.me/2347039545627" target="_blank" rel="noopener">WhatsApp</a><button class="mini" type="button" data-copy="#c-phone">Copy</button><span class="muted copy-msg" role="status"></span></div>
+        </div>
+        <div class="contact-item">
+          <span class="label">LinkedIn</span>
+          <a class="value big-link" href="https://www.linkedin.com/in/patience-kure-88a080321" target="_blank" rel="noopener">linkedin.com/in/patience-kure-88a080321</a>
+          <div class="row"><a class="mini" href="https://www.linkedin.com/in/patience-kure-88a080321" target="_blank" rel="noopener">Open profile</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="project" hidden></main>
+
+<footer>
+  <div class="wrap">Patience Kure · Kaduna, Nigeria · Portfolio, December 2026</div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Slide viewer" hidden>
+  <div class="lb-top"><span id="lb-count"></span><button type="button" id="lb-close">Close</button></div>
+  <div class="lb-stage"><img id="lb-img" alt=""></div>
+  <div class="lb-nav"><button type="button" id="lb-prev">Previous</button><span id="lb-cap" style="align-self:center;max-width:40ch;text-align:center;font-size:.92rem"></span><button type="button" id="lb-next">Next</button></div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- content ---------- */
+  var PROJECTS = {
+    "sunrise-mfb": {
+      client: "Sunrise Digital MFB",
+      title: "Customer Experience Review",
+      format: "Group 2 · Board presentation",
+      focus: "Onboarding, Voice of the Customer, journey mapping",
+      tags: ["Customer onboarding", "Voice of the Customer", "Journey mapping"],
+      cardStat: "Only 12% of people who register are still active after 30 days.",
+      lede: "A four-week review that joined three separate problems, onboarding drop-off, scattered feedback and a broken customer journey, into one story for the Board.",
+      cover: "img/cx-cover.jpg",
+      stats: [
+        { n: "12.02%", l: "of customers who register are active within 30 days" },
+        { n: "26.64%", l: "lost at BVN/NIN verification (11,350 customers), the largest loss by headcount" },
+        { n: "52.99%", l: "drop-off between accepting terms and the first deposit (10,530 customers)" },
+        { n: "4", l: "feedback channels, with nobody responsible for pulling them together" }
+      ],
+      blocks: [
+        { type: "text", title: "The brief", p: "Sunrise Digital MFB is a fast-growing microfinance bank in Ikeja, Lagos, known for quick, collateral-light loans to market traders and small business owners. Over the previous 18 months it pushed into fully digital account opening through its app, Sunrise Pocket, to reach younger customers and cut queues in the banking hall. The new Head of Customer Experience was asked by the MD to review the whole customer experience, and had four weeks to present one joined-up review to the Board, not three separate fixes." },
+        { type: "funnel", title: "Where customers are being lost", intro: "Of every 100 app downloads, 12 were still active after 30 days. The bars show the share of downloads that reached each step (SDM app metrics, as used in the deck). The biggest rate of loss sits between accepting terms and the first deposit.",
+          rows: [["App download", 100], ["BVN/NIN verification", 73], ["Selfie and liveness", 56.6], ["Account tier and terms", 46.6], ["First deposit", 21.9, true], ["Active after 30 days", 12]],
+          after: "Four customer stories explained the gaps: a verification session lost with no way to recover, unfamiliar account-tier names at the point of choice, no contact after registering so the customer assumed the account had failed, and no confirmation that submitted documents were received." },
+        { type: "table", title: "What customers were already telling the bank", intro: "Feedback existed, but it was unsolicited, unstructured and spread across four places.",
+          head: ["Channel", "Volume (2 months)", "What the bank is hearing"],
+          rows: [["Customer care phone line", "112 calls", "Failed transfers; money held for hours before reversal"], ["App store reviews", "89 reviews", "Repeated logouts and frequent re-verification"], ["Social media", "260 comments", "Praise for loan speed, and requests for human support"], ["Agent and branch notebooks", "Not counted", "Older customers pushed to the app without enough guidance"]],
+          note: "The gap isn’t the data, it’s the discipline." },
+        { type: "flow", title: "A Voice of the Customer loop with an owner", intro: "I proposed a six-step loop and a three-view prototype so feedback is captured once, themed, ranked and closed.",
+          steps: [["Capture", "All four channels feed one place."], ["Classify", "Tag channel, journey stage, sentiment and severity."], ["Consolidate and theme", "Group feedback into themes."], ["Prioritise", "Rank by frequency, severity and customer impact."], ["Assign and act", "One owner, one deadline, one action."], ["Measure and close the loop", "Check the outcome and tell the customer."]],
+          after: "Prototype views: a Feedback Inbox, a Theme and Priority Dashboard, and an Action Tracker. The first two priorities: transaction reliability and status communication, then onboarding and authentication friction." },
+        { type: "journey", title: "Emeka Obi’s journey", intro: "A single customer followed from first hearing about the app to deciding whether to stay.",
+          steps: [["Awareness", "Hopeful", "var(--ok)", "Hears about Sunrise Pocket from a fellow trader who got a fast loan."], ["Onboarding", "Frustrated", "var(--bad)", "Loses his session during BVN verification."], ["First use", "Anxious", "var(--bad)", "A transfer is delayed for 6 hours with no in-app explanation."], ["Ongoing use", "Disappointed", "var(--warn)", "Calls customer care, gets a generic reply and no follow-up."], ["Loyalty", "Guarded", "var(--ok)", "Keeps the app only for loans, and warns other traders to be careful."]],
+          after: "Trust is borrowed at Awareness through word of mouth, and every stage after that either earns it or erodes it. Three moments of truth carry the most weight: onboarding (save-and-resume verification with clear progress and confirmation), first use (transaction status, a reference number and a resolution time) and ongoing use (acknowledge the issue, own it and follow up)." },
+        { type: "rows", title: "Recommendations and roadmap", intro: "The three problems are one connected problem: onboarding friction means fewer customers reach value, transaction and access issues surface, feedback piles up unconsolidated, and weak recovery erodes trust. Top recommendations to the Board: fix transaction reliability and communication; redesign onboarding around recovery, clarity and confirmation; set up one owned Voice of the Customer process.",
+          rows: [{ k: "Weeks 1–4", s: "Phase 1", h: "Stabilise transactions", p: "Owner: Head of Operations" }, { k: "Weeks 3–8", s: "Phase 2", h: "Redesign onboarding", p: "Owner: Head of CX" }, { k: "Weeks 6–10", s: "Phase 3", h: "Embed the Voice of the Customer process", p: "Owner: Head of CX" }, { k: "Continuous", s: "Phase 4", h: "Review and improve", p: "Owner: all owners" }],
+          after: "Industry context in the deck: 71% of surveyed Nigerians consider in-app help options ineffective (Interswitch, State of UX in Financial Apps: Nigeria Report 2025), and the CBN Consumer Protection Framework expects complaints handling to be accessible, fair, timely and transparent." },
+        { type: "closing", p: "One experience, not three problems: improve where customers build trust, which is onboarding, the first transaction and recovery when something fails." }
+      ],
+      gallery: [
+        ["img/cx-cover.jpg", "Title slide: Customer Experience Review"],
+        ["img/cx-funnel.jpg", "Onboarding funnel from app download to 30-day activity"],
+        ["img/cx-journey.jpg", "Customer journey map for Emeka Obi"],
+        ["img/cx-roadmap.jpg", "Four-phase roadmap with owners"],
+        ["img/cx-recs.jpg", "Top three recommendations to the Board"]
+      ],
+      tools: "Google Docs, Google Drive, Canva, Figma, HubSpot, ChatGPT, WhatsApp"
+    },
+
+    "harbor-teamnest": {
+      client: "Harbor Insurance Group × TeamNest",
+      title: "The Tool Nobody Uses",
+      format: "60-day customer success plan",
+      focus: "Adoption, SPICED discovery, RICE prioritisation",
+      tags: ["Adoption", "SPICED discovery", "RICE prioritisation"],
+      cardStat: "Claims take 9 days against a 5-day target, with 60 days to prove value.",
+      lede: "A 60-day plan to turn unused TeamNest licences into faster claims settlement for Harbor Insurance Group, before procurement decides whether to cut licences.",
+      cover: "img/hb-cover.jpg",
+      stats: [
+        { n: "600", l: "licences bought company-wide about a year ago" },
+        { n: "~33%", l: "of staff (about 200) use TeamNest; the rest use email, WhatsApp and shared folders" },
+        { n: "9 days", l: "average claim settlement time, against Harbor’s target of 5" },
+        { n: "60 days", l: "until contract review, with procurement asking for proof of licence use" }
+      ],
+      blocks: [
+        { type: "text", title: "The brief", p: "Harbor’s Claims team barely uses the platform the company paid for, claims settle more slowly than the target, and procurement wants evidence of licence use at the contract review in two months. The plan had to show real usage and real progress in Claims, then agree the right number of licences. I used the SPICED framework (Situation, Pain, Impact, Critical Event, Decision) to understand the account and RICE to rank the actions." },
+        { type: "cards", title: "Who uses what today", intro: "Adoption is uneven, and the reasons are specific.",
+          cards: [{ h: "Underwriting", badge: "Strong adoption", c: "good", p: "The team lead built simple templates and ran practical demonstrations. Templates plus a trusted team champion produced consistent use." }, { h: "Claims", badge: "Very low adoption", c: "low", p: "Nobody showed Claims how TeamNest fits a claim’s journey, and the Outlook integration was never switched on, so email stayed the real system." }, { h: "HR and Finance", badge: "Training gap", c: "mid", p: "One training session a year ago, and most of their staff joined after it. Usage still has to be validated." }, { h: "All other staff", badge: "Not yet established", c: "mid", p: "Usage has not been measured. The week-1 usage report would show who uses it and what holds teams back." }] },
+        { type: "quote", p: "My team is drowning in email. Customers call to ask where their claim is, and nobody knows which version of the file is the latest. I’ve heard of TeamNest, but no one ever showed us how it fits the way claims actually work.", cite: "Mrs. Ngozi Eze, Head of Claims" },
+        { type: "stats2", title: "The cost of doing nothing", intro: "The figures use the assumptions shown under each number.",
+          items: [{ n: "1.8×", l: "more open claims", s: "9-day cycle against a 5-day cycle (9 ÷ 5)" }, { n: "~$95K", l: "a month of staff time", s: "180 handlers × 1 hr a day × $25/hr × 21 days, spent on email and status-chasing" }, { n: "~$72K", l: "a year in unused licences", s: "About 400 unused licences at an estimated $15 per user per month" }] },
+        { type: "table", title: "Seven adoption ideas, ranked with RICE", intro: "RICE = (Reach × Impact × Confidence) ÷ Effort. Reach is people affected in 60 days. Impact runs from 0.5 (low) to 3 (massive). Confidence runs from 50% to 100%. Effort runs from 0.5 (very low) to 4 (very high). Worked example for the top idea: (180 × 2 × 0.80) ÷ 0.5 = 576.",
+          head: ["#", "Idea", "Reach", "Impact", "Confidence", "Effort", "Score"],
+          num: [2, 3, 4, 5, 6],
+          rows: [["1", "Every new claim lives in TeamNest (pilot first)", "180", "2", "80%", "0.5", { t: "576", bar: 576 }], ["2", "Switch on Outlook integration", "400", "1", "70%", "1", { t: "280", bar: 280 }], ["3", "Map the Claims workflow in TeamNest", "180", "3", "80%", "2", { t: "216", bar: 216 }], ["4", "Adapt Underwriting templates for Claims", "180", "2", "85%", "2", { t: "153", bar: 153 }], ["5", "Department champions network", "600", "1", "80%", "4", { t: "120", bar: 120 }], ["6", "Claim status view for staff who take customer calls", "180", "2", "50%", "3", { t: "60", bar: 60 }], ["7", "HR and Finance refresher training", "120", "1", "85%", "2", { t: "51", bar: 51 }]],
+          barMax: 576,
+          note: "The ranking informs priority. The order of delivery also depends on readiness and dependencies, for example IT approval for Outlook." },
+        { type: "rows", title: "The 60-day plan", intro: "Claims first, prove it, then scale. Check-ins: a weekly 30-minute Claims check-in, a Day-30 midpoint review with Mrs. Eze and a fortnightly usage update to procurement.",
+          rows: [{ k: "Days 1–14", s: "Claims + IT", h: "Set up", ul: ["Map Claims workflows with Mrs. Eze and 4–5 handlers", "Capture baselines for usage, settlement time and status calls", "IT approves Outlook in week 1", "Share the usage report and recovery plan with procurement"] }, { k: "Days 15–28", s: "Claims pilot, 10–15 handlers", h: "Pilot", ul: ["Launch adapted Underwriting templates", "Run all new pilot claims through TeamNest", "Twice-weekly 15-minute check-ins", "Outlook live for Claims by day 28"] }, { k: "Days 29–42", s: "Claims, HR and Finance", h: "Scale Claims", ul: ["Phase in the remaining Claims teams", "Train by role: handlers, assessors, approvers", "Launch team champions and the claims status view", "Schedule HR and Finance refreshers"] }, { k: "Days 43–56", s: "HR, Finance, champions", h: "Embed and expand", ul: ["HR checklist and Finance invoice approvals", "TeamNest in new-starter onboarding", "Resolve blockers, capture results and feedback", "Prepare the Day-60 review report"] }, { k: "Days 57–60", s: "Leadership + procurement", h: "Review", ul: ["Executive Business Review", "Compare Day 60 against baseline", "Recommend licence numbers", "Agree the next 90-day plan"] }] },
+        { type: "table", title: "One claim, one place", intro: "How a claim moves through TeamNest towards a five-day settlement, and what each step replaces.",
+          head: ["Step", "In TeamNest", "Before"],
+          rows: [["Claim received via email", "One click through Outlook; saved centrally", "Sits in one inbox"], ["Register", "Intake officer creates a claim card from a template", "Details scattered across emails"], ["Assign", "Manager sets the handler, deadline and next step", "“Who has this one?”"], ["Assess", "All files on one card, latest version on top", "“Which file is final?”"], ["Approve", "Approval request goes to the right approver with a deadline", "Waits in a manager’s inbox"], ["Settle and close", "Payment arranged; card marked Settled, then Closed", "Another email handoff"]],
+          note: "From fortnight 3, a customer call gets an answer in seconds from the status view, not “I’ll call you back.”" },
+        { type: "table", title: "What I would report at Day 60", intro: "Baselines are set in the first fortnight; targets are agreed with Mrs. Eze.",
+          head: ["Area", "Measure", "Baseline (Day 0)", "Success metric (Day 60)"],
+          rows: [["Adoption", "Company-wide active users", "~33%", "50%"], ["Adoption", "Claims weekly active users", "Almost none", "70%"], ["Adoption", "New claims tracked in TeamNest", "Almost none", "80%"], ["Outcome", "Settlement time (pilot)", "9 days", "7 days, with a 5-day goal"], ["Outcome", "“Where is my claim?” calls", "Measured in fortnight 1", "30% fewer"], ["Outcome", "Customer complaints about claims", "Measured in fortnight 1", "20% fewer"], ["Spread", "HR and Finance active users", "Measured in fortnight 1", "50%"], ["Commercial", "Licence recommendation", "600 licences", "Plan by team"]] },
+        { type: "table", title: "Risks and how I would handle them", intro: "Honest reporting builds confidence in the recovery plan, including admitting what else may explain an improvement.",
+          head: ["Risk", "Mitigation"],
+          rows: [["Staff stay on email and WhatsApp", "Agree which records live in TeamNest; managers review them in case meetings"], ["Workflow doesn’t match real Claims work", "Co-design and test the workflow with Claims staff before rollout"], ["Outlook integration delayed or not approved", "Start IT review early; use an approved manual process meanwhile"], ["Sensitive claims data handled wrongly", "Obtain IT, security and compliance approval before using live data"], ["Pilot results not representative", "Include a mix of roles and experience levels in the pilot"], ["Licences cut too early", "Check real need and reasons for inactivity before any reduction"], ["Over-attributing results to TeamNest", "Compare baseline and results honestly; acknowledge other contributing factors"]] },
+        { type: "closing", p: "Fix the Claims workflow. Prove adoption. Scale what works. Make the Day-60 licence decision on evidence." }
+      ],
+      gallery: [
+        ["img/hb-cover.jpg", "Title slide: The Tool Nobody Uses"],
+        ["img/hb-situation.jpg", "Situation: Harbor’s account at a glance"],
+        ["img/hb-impact.jpg", "Impact: the cost of inaction"],
+        ["img/hb-rice.jpg", "Seven adoption ideas ranked using RICE"],
+        ["img/hb-plan.jpg", "Claims first, prove it, then scale: the 60-day plan"],
+        ["img/hb-claimflow.jpg", "How a claim moves through TeamNest"],
+        ["img/hb-metrics.jpg", "What would be reported at Day 60"]
+      ],
+      tools: "HubSpot, Google Docs, Google Drive, Canva"
+    },
+
+    "bukkibooks": {
+      client: "Okonkwo FinTech Solutions · BukkiBooks",
+      title: "Proactive Customer Success for BukkiBooks",
+      format: "Group assessment",
+      focus: "Health scoring, HubSpot automation, Success vs Support",
+      tags: ["Health scoring", "HubSpot automation", "Success vs Support"],
+      cardStat: "A 35-day inactivity rule creates a task and a Slack alert for the CS team.",
+      lede: "A strategy for moving a cloud accounting platform for Nigerian SMEs from reactive support to proactive Customer Success, using usage data to find the customers who need attention.",
+      cover: "img/ok-cover.jpg",
+      stats: [
+        { n: "5 weeks", l: "of silence on one feature before the account was noticed" },
+        { n: "35 days", l: "without using a key feature triggers a review task in the prototype" },
+        { n: "103", l: "companies in the prototype health-score dashboard (sample data)" },
+        { n: "21", l: "of those flagged at-risk, 20.39% of the sample" }
+      ],
+      blocks: [
+        { type: "text", title: "The case", p: "Chiamaka Nwosu, a Customer Success Executive at Okonkwo FinTech Solutions, reviews usage dashboards weekly. She sees that Ihuoma Fashion House stopped using inventory reconciliation five weeks ago. She doesn’t wait for a complaint. A check-in call shows that a new store manager was never trained, so the team went back to error-prone spreadsheets. She retrains the team, shares a guide, sets a follow-up and introduces a bulk-upload tool the CEO didn’t know existed. The CEO renews and upgrades, saying he stayed because “someone was paying attention.” The questions for the group: how does Okonkwo decide which of thousands of accounts get this kind of attention, how is usage data used at scale, and how is high-touch service balanced against cost?" },
+        { type: "cards", title: "Q1 · How firms spot at-risk customers", intro: "I looked at how Moniepoint, Paystack and Bumpa describe the signals they track. The common thread: a change in usage is a signal to investigate, and not proof that the customer is at risk.",
+          cards: [{ h: "Moniepoint", ul: ["Login frequency", "Transaction volume", "Feature adoption", "Support ticket trends", "Changes in business activity"] }, { h: "Paystack", ul: ["Customer growth, new and returning", "Number of payments and amount spent", "Successful, failed and reversed transactions", "Abandoned transactions"] }, { h: "Bumpa", ul: ["Number of customers, new and returning", "Order volume and average spend", "Purchasing behaviour", "Changes across periods"] }] },
+        { type: "flow", title: "Q2 · A scalable Customer Success workflow", intro: "HubSpot holds the central customer record: contacts, support tickets and interactions, payment and billing. Mixpanel adds user behaviour and product usage, and Zapier connects the two. From there the work runs in a fixed order.",
+          steps: [["HubSpot CRM updates company info", "Usage from Mixpanel lands on the company record."], ["Automation and workflows", "Rules watch for the signals that matter."], ["Prioritisation and segmentation", "Each company gets a segment, a reason and a priority."], ["A task is created in HubSpot", "Assigned to the Customer Success executive."], ["The CS team is notified on Slack", "Customer Success takes action."]] },
+        { type: "health", title: "The prototype in HubSpot", intro: "A workflow named Inventory Reconciliation Feature Review enrols any company whose Inventory Reconciliation was last used more than 35 days ago, creates a task for the Customer Success executive and sends a Slack notification. The Ihuoma Fashion House outcome, “Upgraded”, was tracked in a Customer Outcome report.",
+          bars: [["Healthy", 7, 6.8, "h1", "var(--ok)"], ["Average", 75, 72.82, "h2", "var(--warn)"], ["At-risk", 21, 20.39, "h3", "var(--bad)"]],
+          after: "A Customer Success Prioritization report ranks companies by health score, segment (Needs Attention, At-Risk, Healthy), risk reason (Feature Abandonment, Overall Health Risk) and priority: P1 Immediate Attention, P2 Proactive Review, P3 Monitor. The figures are from the prototype’s sample data." },
+        { type: "duo", title: "Q3 · Customer Success and Support, working together",
+          left: { cls: "main", h: "Customer Success", sub: "Proactive: reaches out before a problem is reported", items: ["Identifies abandoned features in good time", "Books check-in calls and diagnoses root causes", "Reduces churn incidents", "Champions high retention rates", "Builds long-term relationships"] },
+          right: { cls: "alt", h: "Customer Support", sub: "Reactive: responds once a problem is reported", items: ["Fixes the specific issue as complained", "Pays attention to material symptoms", "Measures effort against SLA targets", "Resolves tickets in priority order", "Escalates or closes resolved tickets"] },
+          after: "They should share information. If Support sees repeated Inventory Reconciliation problems, it resolves the immediate issue and tells Chiamaka, who checks whether the pattern is hurting adoption or health. The Product or Technical team joins when a recurring product problem exists. Together this gives a stronger picture of the customer’s experience." },
+        { type: "cards", title: "Q4 · Risks and limits", intro: "Automation raises the flag. A person decides what it means.",
+          cards: [{ h: "Usage data can mislead", p: "Low usage does not automatically mean an unhealthy customer. Seasonality, business changes, feature relevance and technical issues can all explain it. Combine the data with direct customer interaction and feedback." }, { h: "False positives", p: "Use a human-in-the-loop approach: the system detects and prioritises, the Customer Success manager investigates, the root cause is identified and the right action is taken." }, { h: "Data, human, value", p: "Data detects changes. A human understands the context. Together they improve the outcome." }] },
+        { type: "closing", p: "Automation finds where attention is needed. Customer Success understands why and decides what to do. That is the shift from reactive support to proactive Customer Success." }
+      ],
+      gallery: [
+        ["img/ok-cover.jpg", "Title slide: Case Study 2, Okonkwo FinTech Solutions"],
+        ["img/ok-workflow.jpg", "Customer Success automation workflow"],
+        ["img/ok-health.jpg", "Customer Health Score dashboard in HubSpot (sample data)"],
+        ["img/ok-automation.jpg", "Inventory Reconciliation review workflow and prioritisation report"],
+        ["img/ok-cs-vs-support.jpg", "Customer Success versus Customer Support"],
+        ["img/ok-false-positives.jpg", "Risk: false positives and the human-in-the-loop approach"]
+      ],
+      tools: "HubSpot, Mixpanel, Zapier, Slack (as designed in the workflow)"
+    }
+  };
+  var ORDER = ["sunrise-mfb", "harbor-teamnest", "bukkibooks"];
+
+  var EXPERIENCE = [
+    { role: "Volunteer Remote Virtual Assistant", org: "FYAR (Florida Youth At Risk) · Remote, USA", when: "Sept 2026 – Present", items: ["Provide remote virtual assistant support, including scheduling, correspondence and administrative coordination for the organisation.", "Manage communication and follow-ups to support programme operations and client and stakeholder needs."], open: true },
+    { role: "Career Enhancement Intern, Virtual Assistant", org: "AFRIMENT · Squaay Company, Remote", when: "Nov 2026 – Dec 2026", items: ["Completed the Career Enhancement Internship Program in Virtual Assistant, gaining practical experience in administrative support, communication and remote work practices.", "Supported restaurant and vendor onboarding, profile creation, information verification and operational coordination.", "Researched restaurant details, contact information and menu items; updated onboarding records and tracked profile status.", "Assisted with platform operations, including monitoring pending orders and following up on delivery-related updates."] },
+    { role: "Administrative Support Officer / Account Officer", org: "Patraim Luxe Ltd · Kaduna, Nigeria", when: "Jan 2020 – Present", items: ["Provide administrative support including correspondence, record keeping and office coordination.", "Manage account records, reconciliations and financial documentation as Account Officer.", "Handle client communication and support day-to-day business operations."] },
+    { role: "Customer Support Officer, TIN Registration (Computer Department)", org: "Kaduna State Internal Revenue Service (KADIRS) · Kaduna, Nigeria", when: "Apr 2016 – Mar 2017", items: ["Served as Administrative Support Officer and Customer Support Officer, assisting taxpayers with Taxpayer Identification Number (TIN) registration.", "Handled data entry and processing of taxpayer records in the computer department.", "Provided front-line customer support, addressing enquiries and resolving registration issues."] },
+    { role: "National Youth Service Corps (NYSC)", org: "Kaduna, Nigeria", when: "May 2015 – Apr 2016", items: ["Completed the one-year national youth service, undertaking administrative and support duties."] },
+    { role: "Audit Trainee and Secretary", org: "Iserhienrhien & Co. (Chartered Accountants) · Nigeria", when: "Jan 2011 – Dec 2011", items: ["Assisted with audit trainee duties, including document review and record verification.", "Provided secretarial support, including correspondence, filing and appointment scheduling."] }
+  ];
+
+  var SKILLS = [
+    { h: "Customer success and experience", items: ["Customer journey mapping", "Voice of the Customer", "Onboarding and adoption planning", "Health scoring and segmentation", "SPICED discovery and RICE prioritisation"] },
+    { h: "Virtual assistance", items: ["Calendar, email and inbox management", "Scheduling and correspondence", "Data entry and record keeping", "Vendor onboarding and information verification", "Document preparation and filing systems"] },
+    { h: "Accounts and finance", items: ["Account records and reconciliations", "Financial documentation", "Audit trainee experience", "Higher National Diploma in Accountancy"] },
+    { h: "Tools", items: ["Google Workspace", "Microsoft Office Suite", "HubSpot", "Canva", "Social media"] }
+  ];
+  var CERTS = [
+    { t: "Master’s degree in Accountancy", w: "In view" },
+    { t: "Higher National Diploma (HND), Accountancy", w: "2014" },
+    { t: "Career Enhancement Internship Program, Virtual Assistant · AFRIMENT", w: "13 Dec 2026" },
+    { t: "Technical Support Fundamentals · Coursera", w: "Sept 2026" },
+    { t: "In-Demand IT Skills Training · Digital Witch Support Community", w: "Aug 2026" },
+    { t: "Teachers Registration Council of Nigeria (TRCN) licence", w: "Sept 2025" }
+  ];
+
+  /* ---------- helpers ---------- */
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function tagList(arr) { return '<ul class="tags">' + arr.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>"; }
+  function ul(arr) { return "<ul>" + arr.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ul>"; }
+
+  /* ---------- home ---------- */
+  function renderHome() {
+    $("#case-list").innerHTML = ORDER.map(function (id) {
+      var p = PROJECTS[id];
+      return '<a class="case-card" href="#' + id + '">' +
+        '<div class="thumb"><img src="' + p.cover + '" alt="Cover slide of ' + esc(p.title) + '" loading="lazy"></div>' +
+        '<div class="body"><span class="client">' + esc(p.client) + " · " + esc(p.format) + "</span>" +
+        "<h3>" + esc(p.title) + "</h3>" + '<p class="stat">' + esc(p.cardStat) + "</p>" + tagList(p.tags) +
+        '<span class="open">Read the case study <span aria-hidden="true">→</span></span></div></a>';
+    }).join("");
+
+    $("#xp").innerHTML = EXPERIENCE.map(function (x) {
+      return "<details" + (x.open ? " open" : "") + "><summary>" +
+        '<span class="role">' + esc(x.role) + '</span><span class="when">' + esc(x.when) + "</span>" +
+        '<span class="org">' + esc(x.org) + '</span><span class="chev" aria-hidden="true">▾</span></summary>' +
+        ul(x.items) + "</details>";
+    }).join("");
+
+    $("#skill-list").innerHTML = SKILLS.map(function (g) {
+      return '<div class="skill-group"><h3>' + esc(g.h) + "</h3>" + ul(g.items) + "</div>";
+    }).join("");
+    $("#cert-list").innerHTML = CERTS.map(function (c) {
+      return '<div class="cert"><span class="when">' + esc(c.w) + "</span><strong>" + esc(c.t) + "</strong></div>";
+    }).join("");
+  }
+
+  /* ---------- case study blocks ---------- */
+  var gal = [];
+  function block(b) {
+    var h = b.title ? "<h2>" + esc(b.title) + "</h2>" : "";
+    var intro = b.intro ? '<p class="intro">' + esc(b.intro) + "</p>" : "";
+    var after = b.after ? '<p class="note">' + esc(b.after) + "</p>" : "";
+    switch (b.type) {
+      case "text": return '<div class="block">' + h + '<p class="text">' + esc(b.p) + "</p></div>";
+      case "quote": return '<div class="block"><blockquote>“' + esc(b.p) + "”<cite>" + esc(b.cite) + "</cite></blockquote></div>";
+      case "closing": return '<div class="block"><p class="callout">' + esc(b.p) + "</p></div>";
+      case "funnel":
+        return '<div class="block">' + h + intro + '<div class="funnel" role="list">' + b.rows.map(function (r) {
+          return '<div class="f-row' + (r[2] ? " hot" : "") + '" role="listitem"><span class="f-label">' + esc(r[0]) + '</span><span class="f-track"><span class="f-bar" style="display:block;width:' + r[1] + '%"></span></span><span class="f-val">' + r[1] + "</span></div>";
+        }).join("") + "</div>" + after + "</div>";
+      case "table":
+        var nums = b.num || [];
+        var head = "<tr>" + b.head.map(function (c, i) { return '<th scope="col"' + (nums.indexOf(i) > -1 ? ' class="num"' : "") + ">" + esc(c) + "</th>"; }).join("") + "</tr>";
+        var rows = b.rows.map(function (r) {
+          return "<tr>" + r.map(function (c, i) {
+            var cls = nums.indexOf(i) > -1 ? ' class="num"' : "";
+            if (c && typeof c === "object") {
+              return "<td" + cls + '><span class="scorebar"><i style="width:' + Math.round(c.bar / b.barMax * 90) + 'px"></i><b>' + esc(c.t) + "</b></span></td>";
+            }
+            return "<td" + cls + ">" + esc(c) + "</td>";
+          }).join("") + "</tr>";
+        }).join("");
+        return '<div class="block">' + h + intro + '<div class="table-scroll"><table><thead>' + head + "</thead><tbody>" + rows + "</tbody></table></div>" + (b.note ? '<p class="note">' + esc(b.note) + "</p>" : "") + "</div>";
+      case "cards":
+        return '<div class="block">' + h + intro + '<div class="cards">' + b.cards.map(function (c) {
+          return '<div class="mini-card"><h3>' + esc(c.h) + "</h3>" + (c.badge ? '<span class="badge ' + (c.c || "") + '">' + esc(c.badge) + "</span>" : "") + (c.p ? "<p>" + esc(c.p) + "</p>" : "") + (c.ul ? ul(c.ul) : "") + "</div>";
+        }).join("") + "</div></div>";
+      case "stats2":
+        return '<div class="block">' + h + intro + '<div class="stats">' + b.items.map(function (s) {
+          return '<div class="stat-tile"><b>' + esc(s.n) + "</b><strong>" + esc(s.l) + "</strong><br><span>" + esc(s.s) + "</span></div>";
+        }).join("") + "</div></div>";
+      case "flow":
+        return '<div class="block">' + h + intro + '<ol class="flow">' + b.steps.map(function (s) {
+          return "<li><b>" + esc(s[0]) + "</b><span>" + esc(s[1]) + "</span></li>";
+        }).join("") + "</ol>" + after + "</div>";
+      case "journey":
+        return '<div class="block">' + h + intro + '<div class="journey">' + b.steps.map(function (s) {
+          return '<div class="j-step" style="--c:' + s[2] + '"><h3>' + esc(s[0]) + '</h3><span class="mood"><i></i>' + esc(s[1]) + "</span><p>" + esc(s[3]) + "</p></div>";
+        }).join("") + "</div>" + after + "</div>";
+      case "rows":
+        return '<div class="block">' + h + intro + '<div class="rows">' + b.rows.map(function (r) {
+          return '<div class="row"><div class="k">' + esc(r.k) + (r.s ? "<small>" + esc(r.s) + "</small>" : "") + "</div><div><h3>" + esc(r.h) + "</h3>" + (r.ul ? ul(r.ul) : "") + (r.p ? "<p>" + esc(r.p) + "</p>" : "") + "</div></div>";
+        }).join("") + "</div>" + after + "</div>";
+      case "health":
+        return '<div class="block">' + h + intro +
+          '<div class="health-bar" role="img" aria-label="' + b.bars.map(function (x) { return x[0] + " " + x[1]; }).join(", ") + '">' + b.bars.map(function (x) { return '<div class="' + x[3] + '" style="width:' + x[2] + '%">' + (x[2] > 8 ? x[1] : "") + "</div>"; }).join("") + "</div>" +
+          '<div class="legend">' + b.bars.map(function (x) { return '<span style="--c:' + x[4] + '">' + esc(x[0]) + ": " + x[1] + " (" + x[2] + "%)</span>"; }).join("") + "</div>" + after + "</div>";
+      case "duo":
+        function side(s) { return '<div class="side ' + s.cls + '"><h3>' + esc(s.h) + '</h3><p class="sub">' + esc(s.sub) + "</p>" + ul(s.items) + "</div>"; }
+        return '<div class="block">' + h + '<div class="duo">' + side(b.left) + side(b.right) + "</div>" + after + "</div>";
+    }
+    return "";
+  }
+
+  function renderProject(id) {
+    var p = PROJECTS[id], i = ORDER.indexOf(id);
+    var prev = PROJECTS[ORDER[(i + ORDER.length - 1) % ORDER.length]], prevId = ORDER[(i + ORDER.length - 1) % ORDER.length];
+    var nextId = ORDER[(i + 1) % ORDER.length], next = PROJECTS[nextId];
+    gal = p.gallery;
+    var html = '<div class="wrap">' +
+      '<div class="crumbs"><a class="back" href="#work"><span aria-hidden="true">←</span> All case studies</a></div>' +
+      '<div class="cs-hero"><p class="eyebrow">' + esc(p.client) + "</p><h1>" + esc(p.title) + '</h1><p class="lede">' + esc(p.lede) + "</p>" +
+      '<dl class="meta"><div><dt>Format</dt><dd>' + esc(p.format) + "</dd></div><div><dt>Focus</dt><dd>" + esc(p.focus) + "</dd></div><div><dt>Tools</dt><dd>" + esc(p.tools) + "</dd></div></dl></div>" +
+      '<button class="cover-btn" type="button" data-lb="0" aria-label="Enlarge the cover slide"><img src="' + p.cover + '" alt="' + esc(gal[0][1]) + '"></button>' +
+      '<div class="stats" style="margin-top:1.5rem">' + p.stats.map(function (s) { return '<div class="stat-tile"><b>' + esc(s.n) + "</b><span>" + esc(s.l) + "</span></div>"; }).join("") + "</div>" +
+      p.blocks.map(block).join("") +
+      '<div class="block"><h2>The slides</h2><p class="intro">Select a slide to enlarge it, then use the arrow keys or the buttons to move through them.</p><div class="gallery">' +
+      p.gallery.map(function (g, k) { return '<figure><button type="button" data-lb="' + k + '" aria-label="Enlarge: ' + esc(g[1]) + '"><img src="' + g[0] + '" alt="' + esc(g[1]) + '" loading="lazy"></button><figcaption>' + esc(g[1]) + "</figcaption></figure>"; }).join("") + "</div></div>" +
+      '<div class="next-case"><a href="#' + prevId + '"><small>Previous case study</small>' + esc(prev.title) + '</a><a href="#' + nextId + '"><small>Next case study</small>' + esc(next.title) + "</a></div></div>";
+    $("#project").innerHTML = html;
+  }
+
+  /* ---------- routing ---------- */
+  var homeEl = $("#home"), projEl = $("#project");
+  function route() {
+    var h = ""; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+    if (PROJECTS[h]) {
+      renderProject(h);
+      homeEl.hidden = true; projEl.hidden = false;
+      window.scrollTo(0, 0);
+    } else {
+      var wasProject = !projEl.hidden;
+      homeEl.hidden = false; projEl.hidden = true;
+      var t = h && document.getElementById(h);
+      if (t) { t.scrollIntoView(); }
+      else if (wasProject || !h || h === "top") { window.scrollTo(0, 0); }
+    }
+  }
+
+  /* ---------- lightbox ---------- */
+  var lb = $("#lb"), lbImg = $("#lb-img"), cur = 0, opener = null;
+  function showLb(i) {
+    cur = (i + gal.length) % gal.length;
+    lbImg.src = gal[cur][0]; lbImg.alt = gal[cur][1];
+    $("#lb-count").textContent = "Slide " + (cur + 1) + " of " + gal.length;
+    $("#lb-cap").textContent = gal[cur][1];
+  }
+  function openLb(i, btn) { opener = btn; showLb(i); lb.hidden = false; $("#lb-close").focus(); }
+  function closeLb() { lb.hidden = true; if (opener) { try { opener.focus(); } catch (e) {} } }
+  $("#lb-close").addEventListener("click", closeLb);
+  $("#lb-prev").addEventListener("click", function () { showLb(cur - 1); });
+  $("#lb-next").addEventListener("click", function () { showLb(cur + 1); });
+  lb.addEventListener("click", function (e) { if (e.target === lb || e.target.classList.contains("lb-stage")) closeLb(); });
+  document.addEventListener("keydown", function (e) {
+    if (lb.hidden) return;
+    if (e.key === "Escape") closeLb();
+    else if (e.key === "ArrowLeft") showLb(cur - 1);
+    else if (e.key === "ArrowRight") showLb(cur + 1);
+  });
+  projEl.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-lb]");
+    if (b) openLb(parseInt(b.getAttribute("data-lb"), 10), b);
+  });
+
+  var SQ = [["img/squaay-admin.jpg", "Squaay admin, Vendors page: creating and checking restaurant profiles"], ["img/squaay-sheet.jpg", "Squaay restaurant onboarding tracker: feedback, profile check and issues found or fixed"]];
+  homeEl.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-sq]");
+    if (b) { gal = SQ; openLb(parseInt(b.getAttribute("data-sq"), 10), b); }
+  });
+
+  /* ---------- copy buttons ---------- */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-copy]");
+    if (!b) return;
+    var src = $(b.getAttribute("data-copy")), msg = b.parentNode.querySelector(".copy-msg");
+    var text = src.textContent.trim();
+    function selectIt() {
+      var r = document.createRange(); r.selectNodeContents(src);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      if (msg) msg.textContent = "Selected. Press Ctrl+C or ⌘C.";
+    }
+    try {
+      navigator.clipboard.writeText(text).then(function () { if (msg) msg.textContent = "Copied"; }, selectIt);
+    } catch (err) { selectIt(); }
+    setTimeout(function () { if (msg) msg.textContent = ""; }, 3500);
+  });
+
+  renderHome();
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+
+</body></html>
